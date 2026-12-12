@@ -32,6 +32,7 @@
   - [NLG Benchmark Scores](#natural-language-generation-nlg-metrics)
   - [Semantic Similarity & BERTScore](#semantic-similarity--bertscore)
   - [Qualitative Example](#qualitative-sample-comparison)
+  - [Conference Paper and Additional Experiments](#conference-paper-and-additional-experiments)
 - [References & Citation](#references--citation)
 - [License & Acknowledgments](#license--acknowledgments)
 
@@ -408,6 +409,40 @@ Beyond lexical n-gram matching, semantic congruence between generated reports an
 | **Sample 3** | *cardiac and mediastinal contours are within normal limits . the lungs are clear . bony structures are intact .* | *the lungs are clear . there is no pleural effusion or pneumothorax . the heart and mediastinum are normal . there is mild scoliosis of the spine .* |
 
 ---
+
+## Conference Paper and Additional Experiments
+
+**Conference paper:** P. Aryalakshmi and A. Salim, “Automated Medical Report Generation with Transformers and Spatio-Semantic Analysis,” in *Proceedings of the 2025 1st International Conference on Data Science and Intelligent Network Computing (ICDSINC)*, pp. 99–106, 2025. [IEEE Xplore](https://ieeexplore.ieee.org/document/11448202) · [DOI](https://doi.org/10.1109/ICDSINC66221.2025.11448202).
+
+The results below are transcribed from the conference paper and reported separately from the repository run above; they may use a different checkpoint or evaluation setup.
+
+### NLG Benchmark Comparison
+
+| Model | BLEU-1 | BLEU-2 | BLEU-3 | BLEU-4 | METEOR | ROUGE-L |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ST | 0.216 | 0.124 | 0.087 | 0.066 | — | 0.306 |
+| ATT2IN | 0.224 | 0.129 | 0.089 | 0.068 | — | 0.308 |
+| ADAATT | 0.220 | 0.127 | 0.089 | 0.068 | — | 0.308 |
+| COATT | 0.455 | 0.288 | 0.205 | 0.154 | — | 0.353 |
+| R2GEN | 0.470 | 0.301 | 0.219 | 0.165 | 0.187 | 0.352 |
+| CMN | 0.475 | 0.309 | 0.222 | 0.170 | — | 0.375 |
+| PPKED | 0.483 | 0.315 | 0.224 | 0.168 | — | 0.376 |
+| **Proposed MedGen** | **0.449** | **0.284** | **0.226** | **0.156** | **0.336** | **0.354** |
+
+### Additional Semantic and Training Experiments
+
+| Experiment | Paper-reported result |
+| :--- | :--- |
+| BERTScore | Precision 0.880; Recall 0.873; F1 0.875 |
+| BioBERT cosine similarity | Ground-truth reports: 0.951; generated reports: 0.936 |
+| MedCLIP similarity example | Ground-truth report: 0.3157; generated report: 0.3044 (one representative example, not an aggregate score) |
+| Loss curves | Training, validation, and test losses decrease over training; the paper describes minimal divergence between curves. |
+
+The paper also presents an interactive Gradio demo with sample-image selection and inference from an uploaded image. Its abstract reports ROUGE-L as 0.38, while Table I reports 0.354; the comparison above uses the detailed Table I value.
+
+---
+
+
 
 ## References & Citation
 
